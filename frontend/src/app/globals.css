@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (Tailwind v4 moved this out of JS config). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* System font stacks - no external font fetch at build time, so the build
+     never depends on reaching a font CDN. Hierarchy comes from weight/
+     tracking rather than a distinct display face; --font-mono uses the
+     monospace system stack to keep the "raw data vs structured record"
+     visual contrast the UI leans on (tags, row indices, source columns). */
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Brand accent - matches the coral/orange CTA colour used in GrowEasy's
+     existing dashboard (see the assignment's reference screenshots), tuned
+     slightly warmer/more saturated so it reads as "this product's colour"
+     rather than a generic default. */
+  --color-ember-50: #fff3ef;
+  --color-ember-100: #ffe1d6;
+  --color-ember-400: #f97a5c;
+  --color-ember-500: #f0553a;
+  --color-ember-600: #d8402a;
+  --color-ember-700: #b23220;
+
+  /* Status colours used for crm_status badges - deliberately muted rather
+     than saturated traffic-light colours, so a dense results table doesn't
+     read as an alarm panel. */
+  --color-status-good: #15803d;
+  --color-status-bad: #b91c1c;
+  --color-status-neutral: #64748b;
+  --color-status-sale: #1d4ed8;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Thin, unobtrusive scrollbars for the data tables (Webkit + Firefox). */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(212 212 216) transparent;
+}
+.dark .thin-scrollbar {
+  scrollbar-color: rgb(63 63 70) transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(212 212 216);
+  border-radius: 9999px;
+}
+.dark .thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(63 63 70);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

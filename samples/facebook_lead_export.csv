@@ -1,0 +1,7 @@
+created_time,full_name,email,phone_number,campaign_name,ad_name,form_name,city
+2026-06-01 09:14:22,Ananya Rao,ananya.rao@example.com,+91 9845123456,Meridian Tower - Lead Gen,Video Ad v3,Get a Callback,Bangalore
+2026-06-01 09:20:05,Vikram Shetty,vikram.shetty@example.com,9900112233,Meridian Tower - Lead Gen,Carousel Ad,Get a Callback,Bangalore
+2026-06-01 10:02:41,,karthik.iyer@example.com,+91-9741234567,Sarjapur Plots Launch,Static Image,Download Brochure,Bangalore
+2026-06-01 10:45:12,Divya Menon,,9880123344,Sarjapur Plots Launch,Static Image,Download Brochure,Bangalore
+2026-06-01 11:03:59,Rohit Bansal,rohit.bansal@example.com,9845098450,Eden Park Pre-Launch,Video Ad v3,Get a Callback,Bangalore
+2026-06-01 11:30:07,Empty Lead,,,Eden Park Pre-Launch,Static Image,Download Brochure,Bangalore
